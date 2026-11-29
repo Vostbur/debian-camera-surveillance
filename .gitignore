@@ -1,0 +1,19 @@
+# Local inventory and secrets
+inventory.yaml
+inventory.local.yaml
+.env
+.env.*
+*.secret
+secrets/
+private/
+# Generated recordings and logs
+*.mp4
+*.mkv
+*.ts
+*.jpg
+*.jpeg
+*.png
+*.log
+# Editor/OS
+.DS_Store
+*.swp
