@@ -1,14 +1,23 @@
 #!/bin/bash
 # Example only. Test in a disposable directory before production use.
 set -Eeuo pipefail
+MOUNTPOINT="${MOUNTPOINT:-/srv/video}"
 DIR="${1:-/srv/video/CAMERA_ID}"
 START_FREE=15
 TARGET_FREE=25
 MIN_AGE_MINUTES=10
 DRY_RUN="${DRY_RUN:-1}"
 
-if ! mountpoint -q "$DIR"; then
-  echo "Refusing: target is not a mount point: $DIR" >&2
+if ! mountpoint -q "$MOUNTPOINT"; then
+  echo "Refusing: expected filesystem is not mounted at $MOUNTPOINT" >&2
+  exit 1
+fi
+case "$DIR/" in
+  "$MOUNTPOINT/"*) ;;
+  *) echo "Refusing: target directory is outside expected mount: $DIR" >&2; exit 1 ;;
+esac
+if [[ ! -d "$DIR" ]]; then
+  echo "Refusing: target directory does not exist: $DIR" >&2
   exit 1
 fi
 free_percent() { df -P "$DIR" | awk 'NR==2 {gsub(/%/, "", $5); print 100-$5}'; }
