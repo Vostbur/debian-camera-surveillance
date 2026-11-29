@@ -1,0 +1,33 @@
+# Sanitized example. Copy to inventory.local.yaml (ignored by Git).
+system:
+  os: Debian
+  architecture: amd64
+  timezone: Etc/UTC
+network:
+  lan_cidr: 192.0.2.0/24
+  recorder_address: 192.0.2.10
+  remote_access: tailscale
+storage:
+  - id: recordings_a
+    mountpoint: /srv/video
+    filesystem: ext4
+cameras:
+  - id: entrance
+    vendor: example
+    model: example-model
+    address: 192.0.2.20
+    protocol: rtsp
+    streams:
+      detection: {path: REDACTED_SUBSTREAM_PATH, codec: H264, width: 640, height: 360, fps: 10}
+      recording: {path: REDACTED_MAINSTREAM_PATH, codec: H264, width: 1920, height: 1080, fps: 15}
+    recorder:
+      type: motion
+      instance: entrance
+      stream_port: 8081
+      webcontrol_port: 8080
+      target_dir: /srv/video/entrance
+    retention:
+      policy: free_space_threshold
+      start_free_percent: 15
+      target_free_percent: 25
+# TEST-NET addresses only. Never add usernames, passwords, tokens or real network identifiers.
