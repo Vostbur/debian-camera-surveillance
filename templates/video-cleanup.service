@@ -6,4 +6,5 @@ RequiresMountsFor=/srv/video
 [Service]
 Type=oneshot
 User=root
+Environment=DRY_RUN=1
 ExecStart=/usr/local/sbin/video-cleanup.sh
