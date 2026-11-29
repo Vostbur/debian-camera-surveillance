@@ -1,0 +1,9 @@
+[Unit]
+Description=Example video archive cleanup
+After=local-fs.target
+RequiresMountsFor=/srv/video
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/video-cleanup.sh
